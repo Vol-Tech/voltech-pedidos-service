@@ -9,5 +9,5 @@ import cl.voltech.pedidos.model.PedidoItem;
 
 @Repository
 public interface PedidoItemRepo extends JpaRepository<PedidoItem, Integer> {
-  List<PedidoItem> findByPedidoId(int pedidoId);
+    List<PedidoItem> findByPedidoId(int pedidoId);
 }

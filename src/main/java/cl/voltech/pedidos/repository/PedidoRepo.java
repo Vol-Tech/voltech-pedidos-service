@@ -9,5 +9,5 @@ import cl.voltech.pedidos.model.Pedido;
 
 @Repository
 public interface PedidoRepo extends JpaRepository<Pedido, Integer> {
-  List<Pedido> findByUsuarioIdOrderByFechaCreacionDesc(int usuarioId);
+    List<Pedido> findByUsuarioIdOrderByFechaCreacionDesc(int usuarioId);
 }

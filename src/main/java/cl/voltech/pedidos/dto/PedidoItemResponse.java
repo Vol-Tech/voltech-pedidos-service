@@ -1,10 +1,12 @@
 package cl.voltech.pedidos.dto;
 
+import java.math.BigDecimal;
+
 public record PedidoItemResponse(
     int productoId,
     String nombre,
     String imagenUrl,
     int cantidad,
-    int precioUnitario,
-    int subtotal) {
+    BigDecimal precioUnitario,
+    BigDecimal subtotal) {
 }
