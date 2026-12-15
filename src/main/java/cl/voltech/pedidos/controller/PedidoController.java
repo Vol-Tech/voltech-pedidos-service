@@ -7,10 +7,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import cl.voltech.pedidos.dto.CambiarEstadoRequest;
 import cl.voltech.pedidos.dto.CrearPedidoRequest;
 import cl.voltech.pedidos.dto.PedidoResponse;
 import cl.voltech.pedidos.service.PedidoService;
@@ -45,5 +47,12 @@ public class PedidoController {
     @GetMapping("/usuario/{usuarioId}")
     public ResponseEntity<List<PedidoResponse>> listarPedidosDeUsuario(@PathVariable Integer usuarioId) {
         return ResponseEntity.ok(pedidoServ.listarPedidosDeUsuario(usuarioId));
+    }
+
+    @PutMapping("/{id}/estado")
+    public ResponseEntity<PedidoResponse> cambiarEstado(
+            @PathVariable Integer id,
+            @Valid @RequestBody CambiarEstadoRequest request) {
+        return ResponseEntity.ok(pedidoServ.cambiarEstado(id, request));
     }
 }

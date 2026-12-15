@@ -9,10 +9,12 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import cl.voltech.pedidos.dto.CambiarEstadoRequest;
 import cl.voltech.pedidos.dto.CrearPedidoRequest;
 import cl.voltech.pedidos.dto.ItemRequest;
 import cl.voltech.pedidos.dto.PedidoItemResponse;
 import cl.voltech.pedidos.dto.PedidoResponse;
+import cl.voltech.pedidos.exception.EstadoPedidoInvalidoException;
 import cl.voltech.pedidos.exception.PedidoInvalidoException;
 import cl.voltech.pedidos.exception.PedidoNoEncontradoException;
 import cl.voltech.pedidos.exception.ProductoNoEncontradoException;
@@ -117,6 +119,20 @@ public class PedidoService {
         }
 
         return respuestas;
+    }
+
+    @Transactional
+    public PedidoResponse cambiarEstado(Integer id, CambiarEstadoRequest request) {
+        Pedido pedido = pedidoRepo.findById(id)
+            .orElseThrow(() -> new PedidoNoEncontradoException(id));
+
+        if ("PAGADO".equals(pedido.getEstado()) && !"PAGADO".equals(request.estado())) {
+            throw new EstadoPedidoInvalidoException("Un pedido pagado no puede cambiar de estado");
+        }
+
+        pedido.setEstado(request.estado());
+        pedidoRepo.saveAndFlush(pedido);
+        return convertirARespuesta(pedido);
     }
 
     private PedidoResponse convertirARespuesta(Pedido pedido) {
